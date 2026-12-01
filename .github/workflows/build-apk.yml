@@ -1,0 +1,88 @@
+name: Build esech APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      build_unsigned_release:
+        description: "Also assemble unsigned release APK"
+        required: false
+        default: "false"
+        type: boolean
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure Gradle wrapper is executable
+        run: chmod +x gradlew
+
+      - name: Prepare debug signing keystore
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=esech Debug,O=esech,C=US"
+          fi
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Rename output APK to esech.apk
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/esech.apk
+
+      - name: Upload esech.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: esech-apk
+          path: dist/esech.apk
+          retention-days: 30
+
+      - name: Build Unsigned Release APK (Optional)
+        if: ${{ inputs.build_unsigned_release == true }}
+        run: |
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$PWD/debug.keystore" \
+            -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey \
+            -Pandroid.injected.signing.key.password=android || true
+          if [ -f app/build/outputs/apk/release/app-release-unsigned.apk ]; then
+            cp app/build/outputs/apk/release/app-release-unsigned.apk dist/esech-release-unsigned.apk
+          elif [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            cp app/build/outputs/apk/release/app-release.apk dist/esech-release.apk
+          fi
+
+      - name: Upload Release APK Artifact (Optional)
+        if: ${{ inputs.build_unsigned_release == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: esech-release-apk
+          path: dist/esech-release*.apk
+          if-no-files-found: ignore
+          retention-days: 30

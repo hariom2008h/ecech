@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">esech</string>
+    <string name="studio_tagline">Offline Caption Studio</string>
+    <string name="import_video">Import Video</string>
+    <string name="import_video_desc">Pick any 9:16 Reels, Shorts, or 16:9 MP4 from your device</string>
+    <string name="import_srt">Import SRT / VTT</string>
+    <string name="import_font">Import Font</string>
+    <string name="export_studio">Export</string>
+    <string name="export_mp4">Export MP4 to Gallery</string>
+    <string name="export_srt">Export .SRT File</string>
+    <string name="safe_zone_toggle">Toggle Reels &amp; Shorts safe-zone guide</string>
+    <string name="play_pause_desc">Play or pause video</string>
+    <string name="tab_presets">Presets</string>
+    <string name="tab_style">Style</string>
+    <string name="tab_transcript">Transcript</string>
+    <string name="tab_timing">Timing</string>
+    <string name="tab_whisper">Whisper</string>
+    <string name="tap_to_sync">Tap to Sync</string>
+    <string name="add_caption_line">Add Line</string>
+    <string name="first_letter_serif">1st-Letter Serif</string>
+    <string name="kinetic_mix">Kinetic Mix</string>
+    <string name="reset_char_styles">Reset Characters</string>
+    <string name="select_word_or_char">Tap any word or character cluster to style</string>
+    <string name="no_video_selected">No Video Loaded</string>
+    <string name="no_video_hint">Import an MP4 video or preview live captions on the studio stage</string>
+    <string name="whisper_engine_title">On-Device Whisper Engine</string>
+    <string name="whisper_engine_subtitle">Offline whisper.cpp JNI bridge for Hindi, Hinglish &amp; English</string>
+</resources>

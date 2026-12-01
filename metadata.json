@@ -1,0 +1,6 @@
+{
+  "name": "esech",
+  "description": "Offline mobile-first video caption studio with per-character typography, Devanagari grapheme clustering, cinema presets, and on-device MP4 and SRT export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
